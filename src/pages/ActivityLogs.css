@@ -1,0 +1,130 @@
+.activity-refresh-button {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+}
+
+.activity-summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem 1.35rem;
+}
+
+.activity-summary-icon {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-radius: 15px;
+}
+
+.activity-summary strong,
+.activity-summary span {
+  display: block;
+}
+
+.activity-summary strong {
+  margin-bottom: .15rem;
+  letter-spacing: -.03em;
+  font-size: 1.2rem;
+}
+
+.activity-summary span {
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.activity-log-card {
+  display: flex;
+  flex-direction: column;
+  gap: .9rem;
+}
+
+.activity-log-card .panel-header {
+  margin-bottom: 0;
+}
+
+.activity-search {
+  width: min(100%, 480px);
+}
+
+.activity-page-indicator {
+  color: var(--muted);
+  background: var(--panel-alt);
+  border-radius: 999px;
+  padding: .4rem .75rem;
+  font-size: .78rem;
+  font-weight: 700;
+}
+
+.activity-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #2563eb24;
+  border-radius: 999px;
+  padding: .32rem .65rem;
+  color: var(--primary);
+  background: var(--primary-soft);
+  font-size: .74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.activity-badge-success {
+  border-color: #16a34a24;
+  color: var(--success);
+  background: var(--success-soft);
+}
+
+.activity-badge-warning {
+  border-color: #f59e0b30;
+  color: #a16207;
+  background: var(--warning-soft);
+}
+
+.activity-loading {
+  color: var(--muted);
+  padding: 1rem 0;
+}
+
+.activity-error-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.activity-details-json {
+  max-width: 100%;
+  max-height: 260px;
+  overflow: auto;
+  margin: 0;
+  padding: .8rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--text);
+  background: #f8fafc;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: .76rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (width <= 640px) {
+  .activity-summary {
+    align-items: flex-start;
+    padding: 1rem;
+  }
+
+  .activity-log-card {
+    padding: 1rem;
+  }
+
+  .activity-log-card .panel-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

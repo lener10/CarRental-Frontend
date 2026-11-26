@@ -1,0 +1,124 @@
+.auth-side-panel.auth-visual-panel {
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2rem;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(96, 165, 250, .25), transparent 28%),
+    linear-gradient(155deg, #0f172a 0%, #172554 48%, #1d4ed8 100%);
+}
+
+.auth-visual-brand {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  color: #fff;
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.auth-visual-brand-muted {
+  color: #bfdbfe;
+  font-weight: 500;
+}
+
+.auth-visual-image {
+  display: block;
+  width: 100%;
+  max-height: 200px;
+  object-fit: contain;
+  filter: drop-shadow(0 22px 35px rgba(2, 6, 23, .28));
+}
+
+.auth-visual-copy {
+  max-width: 470px;
+}
+
+.auth-card-register .auth-form-panel {
+  padding: 1.5rem;
+}
+
+.auth-card-register .login-header {
+  margin-bottom: 1rem;
+}
+
+.register-form {
+  gap: .65rem;
+}
+
+.register-form .field-group {
+  gap: .3rem;
+}
+
+.register-form .field-with-icon {
+  padding: .6rem .75rem;
+}
+
+.register-name-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .65rem;
+}
+
+.auth-side-panel.auth-visual-panel .eyebrow {
+  color: #bfdbfe;
+}
+
+.auth-side-panel.auth-visual-panel h1 {
+  margin-bottom: .8rem;
+  font-size: clamp(2rem, 3vw, 2.8rem);
+}
+
+.auth-side-panel.auth-visual-panel .auth-visual-copy > p:last-of-type {
+  color: #e2e8f0;
+  line-height: 1.7;
+}
+
+@media (width <= 1100px) {
+  .auth-side-panel.auth-visual-panel {
+    gap: .75rem;
+    padding: 1.5rem 2rem;
+  }
+
+  .auth-card-register .auth-side-panel {
+    gap: .5rem;
+    padding: 1.25rem 1.5rem;
+  }
+
+  .auth-visual-image {
+    max-height: 170px;
+  }
+
+  .auth-card-register .auth-visual-image {
+    max-height: 100px;
+  }
+}
+
+@media (width <= 640px) {
+  .auth-side-panel.auth-visual-panel {
+    padding: 1.5rem;
+  }
+
+  .auth-visual-image {
+    max-height: 130px;
+  }
+
+  .auth-side-panel.auth-visual-panel h1 {
+    font-size: 1.8rem;
+  }
+
+  .auth-form-panel {
+    padding: 1.75rem 1.25rem;
+  }
+
+  .auth-card-register .auth-form-panel {
+    padding: 1.25rem;
+  }
+
+  .register-name-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-card-register .auth-visual-image {
+    max-height: 70px;
+  }
+}

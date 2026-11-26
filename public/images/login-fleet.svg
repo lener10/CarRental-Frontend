@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="120" y1="34" x2="808" y2="472" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1D4ED8"/>
+      <stop offset="1" stop-color="#172554"/>
+    </linearGradient>
+    <linearGradient id="road" x1="480" y1="335" x2="480" y2="560" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#334155"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="car" x1="335" y1="294" x2="644" y2="444" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#60A5FA"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+    <filter id="shadow" x="250" y="278" width="460" height="226" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" stroke="#BFDBFE" stroke-opacity=".08"/>
+    </pattern>
+  </defs>
+  <rect x="18" y="18" width="924" height="524" rx="34" fill="url(#sky)"/>
+  <rect x="18" y="18" width="924" height="524" rx="34" fill="url(#grid)"/>
+  <circle cx="734" cy="134" r="63" fill="#FDE68A" fill-opacity=".92"/>
+  <circle cx="734" cy="134" r="88" stroke="#FDE68A" stroke-opacity=".18" stroke-width="2"/>
+  <path d="M18 342 169 228l104 81 126-139 120 161 107-87 140 112 112-78 64 49v91H18v-76Z" fill="#1E3A8A" fill-opacity=".82"/>
+  <path d="m18 382 174-92 115 73 127-111 121 132 133-82 109 76 145-71v113H18v-38Z" fill="#172554"/>
+  <path d="M18 384h924v158H18z" fill="url(#road)"/>
+  <path d="M18 384h924" stroke="#93C5FD" stroke-opacity=".55" stroke-width="3"/>
+  <path d="M480 399v28m0 22v28m0 22v28" stroke="#F8FAFC" stroke-opacity=".82" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="480" cy="434" rx="198" ry="43" fill="#020617" fill-opacity=".64" filter="url(#shadow)"/>
+  <path d="m312 378 31-73c8-19 27-32 48-32h165c21 0 40 11 50 29l44 76 31 16c10 5 16 15 16 26v14c0 11-9 20-20 20h-27a48 48 0 0 1-95 0H409a48 48 0 0 1-95 0h-26c-11 0-20-9-20-20v-24c0-12 7-23 18-28l26-4Z" fill="url(#car)" stroke="#BFDBFE" stroke-width="5"/>
+  <path d="m365 306-22 60h127v-76h-78c-12 0-22 6-27 16Zm128-16v76h139l-35-59a36 36 0 0 0-31-17h-73Z" fill="#DBEAFE" fill-opacity=".9" stroke="#EFF6FF" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M343 382h-31m334 0h35" stroke="#FDE68A" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="361" cy="453" r="36" fill="#0F172A" stroke="#CBD5E1" stroke-width="8"/>
+  <circle cx="361" cy="453" r="13" fill="#94A3B8"/>
+  <circle cx="600" cy="453" r="36" fill="#0F172A" stroke="#CBD5E1" stroke-width="8"/>
+  <circle cx="600" cy="453" r="13" fill="#94A3B8"/>
+  <path d="M94 111h171" stroke="#BFDBFE" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+  <path d="M94 127h112" stroke="#BFDBFE" stroke-opacity=".34" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="831" cy="285" r="5" fill="#93C5FD"/>
+  <circle cx="857" cy="303" r="3" fill="#FDE68A"/>
+  <circle cx="105" cy="306" r="4" fill="#FDE68A"/>
+</svg>

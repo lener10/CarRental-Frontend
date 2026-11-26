@@ -1,0 +1,38 @@
+.sidebar{flex:0 0 280px;transition:flex-basis .22s ease,padding .22s ease,width .22s ease}
+.sidebar.sidebar-closed{flex-basis:0;width:0;min-width:0;padding-right:0;padding-left:0;gap:0;overflow:hidden}
+.topbar-heading{display:flex;align-items:center;gap:1rem}
+.topbar-actions{display:flex;align-items:center;gap:.65rem;margin-left:auto}
+.theme-toggle{width:44px;height:44px;display:inline-grid;place-items:center;border:1px solid var(--line);border-radius:12px;color:var(--text);background:#fff;transition:background .2s ease,transform .2s ease}
+.theme-toggle:hover{background:#f8fafc;transform:translateY(-1px)}
+.theme-toggle[aria-pressed="true"]{color:#fbbf24;background:#1e293b;border-color:#334155}
+.profile-button{display:inline-flex;align-items:center;gap:.65rem}
+.profile-modal{width:min(96vw,680px);max-height:calc(100dvh - 2rem);overflow-y:auto;overscroll-behavior:contain}
+.profile-modal-header{margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.profile-modal-header h2{letter-spacing:-.04em}
+.profile-modal-header .subtitle{max-width:460px}
+.profile-identity{display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem;padding:1rem;background:var(--panel-alt);border:1px solid var(--line);border-radius:16px}
+.profile-avatar{width:64px;height:64px;flex:0 0 auto;border:3px solid var(--panel);object-fit:cover}
+.profile-identity-info{display:flex;min-width:0;flex-direction:column;gap:.12rem}
+.profile-identity-info strong{font-size:1.05rem}
+.profile-identity-info span{color:var(--muted);font-size:.84rem;overflow-wrap:anywhere}
+.profile-section-form{padding-top:1rem;border-top:1px solid var(--line)}
+.profile-section-title{font-size:.98rem}
+.profile-password-section{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line)}
+.profile-password-toggle{display:flex;width:100%;align-items:center;justify-content:space-between;gap:.75rem;padding:.85rem 1rem;text-align:left}
+.profile-password-toggle>span{display:inline-flex;align-items:center;gap:.65rem}
+.profile-password-toggle[aria-expanded='true']{color:var(--primary);border-color:var(--primary);background:var(--primary-soft)}
+.profile-password-chevron{flex:none;transition:transform .2s ease}
+.profile-password-chevron.is-open{transform:rotate(180deg)}
+.profile-password-form{margin-top:.85rem;padding:1rem;background:var(--panel-alt);border:1px solid var(--line);border-radius:14px}
+.profile-password-hint{color:var(--muted);font-size:.85rem}
+.profile-modal .modal-actions{flex-wrap:wrap}
+.sidebar-toggle{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text);padding:.6rem .75rem;font-weight:600}
+.sidebar-toggle:hover{background:#f8fafc;border-color:#cbd5e1}
+@media (width<=860px){.sidebar{flex:0 0 auto}.sidebar.sidebar-closed{display:none}.topbar-heading{align-items:flex-start;flex-direction:column;gap:.7rem}.topbar-actions{margin-left:0;align-self:flex-end}}
+@media (width<=600px){.profile-modal{padding:1rem}.profile-identity{align-items:flex-start}.profile-avatar{width:56px;height:56px}.profile-modal .form-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.sidebar{transition:none}}
+.app-shell{height:100vh;min-height:100vh;overflow:hidden}
+.sidebar{height:100vh;align-self:flex-start;overflow-y:auto}
+.main-panel{height:100vh;min-height:0;overflow:hidden}
+.content-area{min-height:0;overflow-y:auto;overscroll-behavior:contain}
+@media (width<=860px){.sidebar{height:auto;max-height:42vh}.main-panel{height:auto;flex:1}.content-area{flex:1}}

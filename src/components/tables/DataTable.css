@@ -1,0 +1,70 @@
+.table-actions {
+  flex-wrap: wrap;
+  align-items: center;
+  min-width: 92px;
+}
+
+.table-actions .table-action-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.table-detail-modal-with-image {
+  width: min(96vw, 960px);
+}
+
+.table-detail-content-with-image {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: stretch;
+  gap: 1rem;
+  margin: 1rem 0 1.3rem;
+}
+
+.table-detail-content-with-image .table-detail-list {
+  align-content: start;
+  margin: 0;
+}
+
+.table-detail-image-panel {
+  min-width: 0;
+  min-height: 320px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #f1f5f9;
+}
+
+.vehicle-detail-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  max-height: 520px;
+  object-fit: cover;
+}
+
+.vehicle-detail-image-placeholder {
+  display: grid;
+  min-height: 320px;
+  place-items: center;
+  padding: 1rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .table-detail-content-with-image {
+    grid-template-columns: 1fr;
+  }
+
+  .table-detail-image-panel,
+  .vehicle-detail-image,
+  .vehicle-detail-image-placeholder {
+    min-height: 220px;
+  }
+
+  .vehicle-detail-image {
+    max-height: 320px;
+  }
+}
