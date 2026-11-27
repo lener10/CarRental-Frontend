@@ -9,6 +9,10 @@
   white-space: nowrap;
 }
 
+.table-detail-modal[aria-labelledby="client-rental-history-title"] {
+  width: min(96vw, 760px);
+}
+
 .table-detail-modal-with-image {
   width: min(96vw, 960px);
 }

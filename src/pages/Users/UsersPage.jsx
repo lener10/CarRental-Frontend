@@ -113,7 +113,8 @@ export default function UsersPage() {
 
   const handleChange = (event) => {
     const { name, value } = event.target;
-    const normalizedValue = name === "phone" ? sanitizePhoneNumber(value) : value;
+    const normalizedValue =
+      name === "phone" ? sanitizePhoneNumber(value) : value;
     setFormValues((current) => ({
       ...current,
       [name]: name === "isActive" ? value === "true" : normalizedValue,
@@ -139,8 +140,8 @@ export default function UsersPage() {
       notify(
         "success",
         editingId
-          ? "Utilisateur modifi\u00e9."
-          : "Utilisateur ajout\u00e9. Son mot de passe temporaire a \u00e9t\u00e9 envoy\u00e9 par e-mail.",
+          ? "Utilisateur modifié."
+          : "Utilisateur ajouté. Son mot de passe temporaire a été envoyé par e-mail.",
       );
     } catch (err) {
       setError(getApiError(err));
@@ -157,7 +158,7 @@ export default function UsersPage() {
       setPage(nextPage);
       await loadUsers(nextPage);
       setDeleteTarget(null);
-      notify("success", "Utilisateur supprim\u00e9.");
+      notify("success", "Utilisateur supprimé.");
     } catch (err) {
       setError(getApiError(err));
     }
@@ -186,59 +187,104 @@ export default function UsersPage() {
   };
 
   const columns = [
-    { key: "firstName", label: "Pr\u00e9nom" },
+    { key: "firstName", label: "Prenom" },
     { key: "lastName", label: "Nom" },
     { key: "email", label: "Adresse e-mail" },
     {
       key: "role",
-      label: "R\u00f4le",
+      label: "Role",
       render: (user) => <span className="badge badge-role">{user.role}</span>,
     },
     {
       key: "isActive",
       label: "Statut",
       render: (user) => (
-        <span className={`badge ${user.isActive ? "badge-success" : "badge-muted"}`}>
+        <span
+          className={`badge ${user.isActive ? "badge-success" : "badge-muted"}`}
+        >
           {user.isActive ? "Actif" : "Inactif"}
         </span>
       ),
     },
-    { key: "createdAt", label: "Cr\u00e9\u00e9 le", render: (user) => formatDate(user.createdAt) },
-    { key: "lastLoginAt", label: "Derni\u00e8re connexion", render: (user) => formatDate(user.lastLoginAt) },
+    {
+      key: "createdAt",
+      label: "Créé le",
+      render: (user) => formatDate(user.createdAt),
+    },
+    {
+      key: "lastLoginAt",
+      label: "Dernière connexion",
+      render: (user) => formatDate(user.lastLoginAt),
+    },
   ];
 
   const actions = [
     { label: "Modifier", variant: "primary", onClick: openEdit },
     { label: "Mot de passe", variant: "ghost", onClick: openPasswordReset },
-    { label: "Supprimer", variant: "danger", onClick: (user) => { setError(""); setDeleteTarget(user); } },
+    {
+      label: "Supprimer",
+      variant: "danger",
+      onClick: (user) => {
+        setError("");
+        setDeleteTarget(user);
+      },
+    },
   ];
 
   return (
     <div className="page-stack">
       <PageHeader
         title="Utilisateurs"
-        subtitle={"G\u00e9rez les acc\u00e8s et les r\u00f4les des membres de l'\u00e9quipe."}
-        action={<button type="button" className="primary-button" onClick={openCreate}>Ajouter un utilisateur</button>}
+        subtitle={"Gérez les accès et les roles des membres de l'equipe."}
+        action={
+          <button type="button" className="primary-button" onClick={openCreate}>
+            Ajouter un utilisateur
+          </button>
+        }
       />
 
-      {error && !showForm && !deleteTarget && <p className="error-message" role="alert">{error}</p>}
+      {error && !showForm && !deleteTarget && (
+        <p className="error-message" role="alert">
+          {error}
+        </p>
+      )}
       <div className="users-toolbar">
         <label className="users-search">
           <span>Rechercher un utilisateur</span>
-          <input type="search" value={search} onChange={(event) => { setSearch(event.target.value); setPage(1); }} placeholder={"Nom, e-mail ou t\u00e9l\u00e9phone"} />
+          <input
+            type="search"
+            value={search}
+            onChange={(event) => {
+              setSearch(event.target.value);
+              setPage(1);
+            }}
+            placeholder={"Nom, e-mail ou telephone"}
+          />
         </label>
         <label className="users-search">
-          <span>R&#244;le</span>
-          <select value={roleFilter} onChange={(event) => { setRoleFilter(event.target.value); setPage(1); }}>
-            <option value="">Tous les r&#244;les</option>
+          <span>Role</span>
+          <select
+            value={roleFilter}
+            onChange={(event) => {
+              setRoleFilter(event.target.value);
+              setPage(1);
+            }}
+          >
+            <option value="">Tous les roles</option>
             <option value="ADMIN">Administrateur</option>
             <option value="MANAGER">Gestionnaire</option>
-            <option value="EMPLOYEE">Employ&#233;</option>
+            <option value="EMPLOYEE">Employe;</option>
           </select>
         </label>
         <label className="users-search">
           <span>Statut</span>
-          <select value={statusFilter} onChange={(event) => { setStatusFilter(event.target.value); setPage(1); }}>
+          <select
+            value={statusFilter}
+            onChange={(event) => {
+              setStatusFilter(event.target.value);
+              setPage(1);
+            }}
+          >
             <option value="">Tous les statuts</option>
             <option value="true">Actif</option>
             <option value="false">Inactif</option>
@@ -248,7 +294,14 @@ export default function UsersPage() {
 
       <DataTable
         columns={columns}
-        detailColumns={[...columns, { key: "phone", label: "T\u00e9l\u00e9phone", render: (user) => user.phone || "—" }]}
+        detailColumns={[
+          ...columns,
+          {
+            key: "phone",
+            label: "Telephone",
+            render: (user) => user.phone || "—",
+          },
+        ]}
         rows={users}
         rowKey="id"
         actions={actions}
@@ -256,40 +309,110 @@ export default function UsersPage() {
         paginate={false}
       />
       <div className="users-pagination">
-        <span>{total} utilisateur(s) · Page {page} sur {pages}</span>
+        <span>
+          {total} utilisateur(s) · Page {page} sur {pages}
+        </span>
         <div>
-          <button type="button" className="secondary-button" onClick={() => setPage((current) => Math.max(1, current - 1))} disabled={page <= 1}>Pr&#233;c&#233;dent</button>
-          <button type="button" className="secondary-button" onClick={() => setPage((current) => Math.min(pages, current + 1))} disabled={page >= pages}>Suivant</button>
+          <button
+            type="button"
+            className="secondary-button"
+            onClick={() => setPage((current) => Math.max(1, current - 1))}
+            disabled={page <= 1}
+          >
+            Précédent
+          </button>
+          <button
+            type="button"
+            className="secondary-button"
+            onClick={() => setPage((current) => Math.min(pages, current + 1))}
+            disabled={page >= pages}
+          >
+            Suivant
+          </button>
         </div>
       </div>
 
       {showForm ? (
-        <div className="modal-backdrop" onClick={() => { setShowForm(false); setError(""); }}>
-          <div className="modal-card modal-card-large" onClick={(event) => event.stopPropagation()}>
+        <div
+          className="modal-backdrop"
+          onClick={() => {
+            setShowForm(false);
+            setError("");
+          }}
+        >
+          <div
+            className="modal-card modal-card-large"
+            onClick={(event) => event.stopPropagation()}
+          >
             <EntityForm
-              title={editingId ? "Modifier un utilisateur" : "Ajouter un utilisateur"}
+              title={
+                editingId ? "Modifier un utilisateur" : "Ajouter un utilisateur"
+              }
               fields={[
-                { name: "firstName", label: "Pr\u00e9nom", required: true, maxLength: 100 },
-                { name: "lastName", label: "Nom", required: true, maxLength: 100 },
-                { name: "email", label: "Adresse e-mail", type: "email", required: true, maxLength: 190 },
-                { name: "phone", label: "T\u00e9l\u00e9phone", type: "tel", inputMode: "tel", pattern: "(?=.*[0-9])\\+?[0-9().\\s-]{1,40}", placeholder: "+33 (0)1 23 45 67 89", maxLength: 40 },
-                { name: "role", label: "R\u00f4le", type: "select", options: [
-                  { value: "ADMIN", label: "Administrateur" },
-                  { value: "MANAGER", label: "Gestionnaire" },
-                  { value: "EMPLOYEE", label: "Employ\u00e9" },
-                ] },
-                ...(editingId ? [{ name: "isActive", label: "Statut", type: "select", options: [
-                  { value: true, label: "Actif" },
-                  { value: false, label: "Inactif" },
-                ] }] : []),
+                {
+                  name: "firstName",
+                  label: "Prenom",
+                  required: true,
+                  maxLength: 100,
+                },
+                {
+                  name: "lastName",
+                  label: "Nom",
+                  required: true,
+                  maxLength: 100,
+                },
+                {
+                  name: "email",
+                  label: "Adresse e-mail",
+                  type: "email",
+                  required: true,
+                  maxLength: 190,
+                },
+                {
+                  name: "phone",
+                  label: "Telephone",
+                  type: "tel",
+                  inputMode: "tel",
+                  pattern: "(?=.*[0-9])\\+?[0-9().\\s-]{1,40}",
+                  placeholder: "(+509) 3454 5464",
+                  maxLength: 40,
+                },
+                {
+                  name: "role",
+                  label: "Role",
+                  type: "select",
+                  options: [
+                    { value: "ADMIN", label: "Administrateur" },
+                    { value: "MANAGER", label: "Gestionnaire" },
+                    { value: "EMPLOYEE", label: "Employe" },
+                  ],
+                },
+                ...(editingId
+                  ? [
+                      {
+                        name: "isActive",
+                        label: "Statut",
+                        type: "select",
+                        options: [
+                          { value: true, label: "Actif" },
+                          { value: false, label: "Inactif" },
+                        ],
+                      },
+                    ]
+                  : []),
               ]}
               values={formValues}
               error={error}
               isSubmitting={isSubmitting}
               onChange={handleChange}
               onSubmit={handleSubmit}
-              onCancel={() => { setShowForm(false); setError(""); }}
-              submitLabel={editingId ? "Enregistrer les modifications" : "Ajouter"}
+              onCancel={() => {
+                setShowForm(false);
+                setError("");
+              }}
+              submitLabel={
+                editingId ? "Enregistrer les modifications" : "Ajouter"
+              }
             />
           </div>
         </div>
@@ -299,13 +422,19 @@ export default function UsersPage() {
         <ConfirmModal
           isOpen
           title="Envoyer un mot de passe temporaire"
-          message={`Un nouveau mot de passe temporaire de 8 caractères sera envoyé à ${passwordTarget.email}. Le mot de passe actuel sera remplacé et l’utilisateur devra choisir un nouveau mot de passe à sa prochaine connexion.`}
+          message={`Un nouveau mot de passe temporaire de 8 caractères sera envoyé à 
+            ${passwordTarget.email}. Le mot de passe actuel sera remplacé et l’utilisateur devra choisir un nouveau mot de passe à sa prochaine connexion.`}
           error={resetError}
           isSubmitting={isSubmitting}
           submittingText="Envoi…"
           confirmText="Envoyer"
           onConfirm={handlePasswordReset}
-          onCancel={() => { if (!isSubmitting) { setPasswordTarget(null); setResetError(""); } }}
+          onCancel={() => {
+            if (!isSubmitting) {
+              setPasswordTarget(null);
+              setResetError("");
+            }
+          }}
         />
       ) : null}
 
@@ -315,14 +444,12 @@ export default function UsersPage() {
         message={`Voulez-vous vraiment supprimer ${deleteTarget?.firstName || ""} ${deleteTarget?.lastName || ""} ?`}
         error={deleteTarget ? error : ""}
         onConfirm={handleDelete}
-        onCancel={() => { setDeleteTarget(null); setError(""); }}
+        onCancel={() => {
+          setDeleteTarget(null);
+          setError("");
+        }}
         confirmText="Supprimer"
       />
     </div>
   );
 }
-
-
-
-
-

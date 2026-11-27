@@ -127,9 +127,9 @@ export default function Dashboard() {
           <div className="panel-header">
             <div>
               <p className="eyebrow">Performance</p>
-              <h3>Évolution des revenus</h3>
+              <h3>Évolution du chiffre d’affaires net</h3>
             </div>
-            <div className="panel-tag"><CircleDollarSign size={16} />Total : {formatCurrency(stats.revenue)}</div>
+            <div className="panel-tag"><CircleDollarSign size={16} />CA net : {formatCurrency(stats.revenue)}</div>
           </div>
           <div className="chart-wrap">
             {revenueData.length ? (
