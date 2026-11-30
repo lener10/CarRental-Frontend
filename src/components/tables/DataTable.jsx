@@ -1,5 +1,6 @@
 ﻿import { useEffect, useMemo, useState } from "react";
 import { Eye, KeyRound, Pencil, Search, Trash2 } from "lucide-react";
+import ModalCloseButton from "../modals/ModalCloseButton.jsx";
 import "./DataTable.css";
 
 const actionIcons = {
@@ -200,6 +201,7 @@ export default function DataTable({
             aria-labelledby="table-detail-title"
             onClick={(event) => event.stopPropagation()}
           >
+            <ModalCloseButton onClick={() => setDetailRow(null)} />
             <header className="modal-header">
               <h2 id="table-detail-title">Détails</h2>
             </header>
@@ -228,15 +230,6 @@ export default function DataTable({
                   </div>
                 ))}
               </dl>
-            </div>
-            <div className="modal-actions">
-              <button
-                type="button"
-                className="secondary-button"
-                onClick={() => setDetailRow(null)}
-              >
-                Fermer
-              </button>
             </div>
           </section>
         </div>

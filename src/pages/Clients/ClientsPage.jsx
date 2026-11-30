@@ -3,6 +3,7 @@ import { History } from "lucide-react";
 import PageHeader from "../../components/common/PageHeader.jsx";
 import EntityForm from "../../components/forms/EntityForm.jsx";
 import ConfirmModal from "../../components/modals/ConfirmModal.jsx";
+import ModalCloseButton from "../../components/modals/ModalCloseButton.jsx";
 import DataTable from "../../components/tables/DataTable.jsx";
 import {
   createClient,
@@ -587,6 +588,7 @@ export default function ClientsPage() {
             aria-labelledby="client-rental-history-title"
             onClick={(event) => event.stopPropagation()}
           >
+            <ModalCloseButton onClick={closeHistory} />
             <header className="modal-header">
               <h2 id="client-rental-history-title">
                 Historique des locations — {historyClient.firstName}{" "}
@@ -772,15 +774,6 @@ export default function ClientsPage() {
                   </>
                 )}
               </div>
-            </div>
-            <div className="modal-actions">
-              <button
-                type="button"
-                className="secondary-button"
-                onClick={closeHistory}
-              >
-                Fermer
-              </button>
             </div>
           </section>
         </div>

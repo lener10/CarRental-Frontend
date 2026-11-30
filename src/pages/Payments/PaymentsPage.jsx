@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { HandCoins } from "lucide-react";
+import ModalCloseButton from "../../components/modals/ModalCloseButton.jsx";
 import { useAuth } from "../../context/AuthContext.jsx";
 import PageHeader from "../../components/common/PageHeader.jsx";
 import EntityForm from "../../components/forms/EntityForm.jsx";
@@ -536,6 +537,10 @@ export default function PaymentsPage() {
             onClick={(event) => event.stopPropagation()}
             onSubmit={handleRefund}
           >
+            <ModalCloseButton
+              onClick={() => setRefundTarget(null)}
+              disabled={isRefunding}
+            />
             <div className="modal-header">
               <h3>Rembourser la location #{refundTarget.rentalId}</h3>
             </div>
@@ -559,14 +564,6 @@ export default function PaymentsPage() {
               />
             </label>
             <div className="modal-actions">
-              <button
-                type="button"
-                className="secondary-button"
-                onClick={() => setRefundTarget(null)}
-                disabled={isRefunding}
-              >
-                Fermer
-              </button>
               <button
                 type="submit"
                 className="danger-button"

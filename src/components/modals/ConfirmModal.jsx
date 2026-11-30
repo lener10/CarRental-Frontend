@@ -1,3 +1,5 @@
+import ModalCloseButton from "./ModalCloseButton.jsx";
+
 export default function ConfirmModal({
   isOpen,
   title,
@@ -17,6 +19,7 @@ export default function ConfirmModal({
       onClick={isSubmitting ? undefined : onCancel}
     >
       <div className="modal-card" onClick={(event) => event.stopPropagation()}>
+        <ModalCloseButton onClick={onCancel} disabled={isSubmitting} />
         <div className="modal-header">
           <h3>{title}</h3>
         </div>

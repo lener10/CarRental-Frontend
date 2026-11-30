@@ -36,3 +36,4 @@
 .main-panel{height:100vh;min-height:0;overflow:hidden}
 .content-area{min-height:0;overflow-y:auto;overscroll-behavior:contain}
 @media (width<=860px){.sidebar{height:auto;max-height:42vh}.main-panel{height:auto;flex:1}.content-area{flex:1}}
+@media (width<=860px){.app-shell{flex-direction:row}.sidebar{width:72px;height:100vh;max-height:none;flex:0 0 72px;gap:1rem;padding:1rem .5rem}.brand-block{justify-content:center;padding:.5rem 0}.brand-block>div:last-child,.nav-item span{display:none}.sidebar-nav{display:flex;flex-direction:column}.nav-item{justify-content:center;padding:.75rem .25rem}.sidebar-footer .danger-button{font-size:0}.main-panel{min-width:0}}

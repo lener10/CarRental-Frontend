@@ -99,32 +99,45 @@ export default function ReportsPage() {
 
   const exportExcel = () => {
     if (!report) return
+    const monthlyRows = [...(report.monthly || [])].sort((a, b) =>
+      a.month.localeCompare(b.month),
+    )
     const rows = [
-      ['Rapport CarRental'],
-      ['Période', report.period.from, 'au', report.period.to],
-      [],
-      ['Synthèse financière'],
-      ['Indicateur', 'Montant'],
-      ['Encaissements bruts', csvAmount(report.financial?.grossReceived)],
-      ['Remboursements', csvAmount(report.financial?.refunds)],
-      ['Revenus nets', csvAmount(report.financial?.netRevenue)],
-      ['Dépenses', csvAmount(report.financial?.expenses)],
-      ['Résultat net', csvAmount(report.financial?.netResult)],
-      [],
-      ['Suivi des locations'],
-      ['Locations créées', Number(report.rentals?.created || 0)],
-      ['Locations terminées', Number(report.rentals?.completed || 0)],
-      ['Locations annulées', Number(report.rentals?.cancelled || 0)],
-      [],
-      ['Résumé mensuel'],
-      ['Mois', 'Encaissements', 'Remboursements', 'Revenus nets', 'Dépenses', 'Résultat net'],
-      ...(report.monthly || []).map((row) => [
+      [
+        'Type',
+        'Mois / période',
+        'Encaissements bruts',
+        'Remboursements',
+        'Revenus nets',
+        'Dépenses',
+        'Résultat net',
+        'Locations créées',
+        'Locations terminées',
+        'Locations annulées',
+      ],
+      [
+        'Synthèse',
+        `${report.period.from} au ${report.period.to}`,
+        csvAmount(report.financial?.grossReceived),
+        csvAmount(report.financial?.refunds),
+        csvAmount(report.financial?.netRevenue),
+        csvAmount(report.financial?.expenses),
+        csvAmount(report.financial?.netResult),
+        Number(report.rentals?.created || 0),
+        Number(report.rentals?.completed || 0),
+        Number(report.rentals?.cancelled || 0),
+      ],
+      ...monthlyRows.map((row) => [
+        'Mensuel',
         monthLabel(row.month),
         csvAmount(row.grossReceived),
         csvAmount(row.refunds),
         csvAmount(row.netRevenue),
         csvAmount(row.expenses),
         csvAmount(row.netResult),
+        '',
+        '',
+        '',
       ]),
     ]
     const content = `\uFEFF${rows.map((row) => row.map(csvCell).join(';')).join('\r\n')}`
@@ -174,7 +187,8 @@ export default function ReportsPage() {
             table{width:100%;border-collapse:collapse;font-size:11px}
             th,td{padding:9px 8px;border-bottom:1px solid #dbe3ee;text-align:left}
             th{background:#f1f5f9;color:#475569}
-            @media print{body{padding:0}.card{break-inside:avoid}h2{break-after:avoid}}
+            @page{margin:0}
+            @media print{body{padding:36px}.card{break-inside:avoid}h2{break-after:avoid}}
           </style>
         </head>
         <body>

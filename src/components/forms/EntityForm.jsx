@@ -1,3 +1,5 @@
+import ModalCloseButton from "../modals/ModalCloseButton.jsx";
+
 export default function EntityForm({
   title,
   fields,
@@ -12,6 +14,7 @@ export default function EntityForm({
 }) {
   return (
     <form className="entity-form" onSubmit={onSubmit}>
+      {onCancel ? <ModalCloseButton onClick={onCancel} /> : null}
       <div className="form-header">
         <h3>{title}</h3>
       </div>

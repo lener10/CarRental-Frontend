@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Ban, Undo2 } from "lucide-react";
+import ModalCloseButton from "../../components/modals/ModalCloseButton.jsx";
 import PageHeader from "../../components/common/PageHeader.jsx";
 import EntityForm from "../../components/forms/EntityForm.jsx";
 import ConfirmModal from "../../components/modals/ConfirmModal.jsx";
@@ -533,6 +534,10 @@ export default function RentalsPage() {
             aria-labelledby="rental-return-title"
             onClick={(event) => event.stopPropagation()}
           >
+            <ModalCloseButton
+              onClick={() => setReturnTarget(null)}
+              disabled={isReturning}
+            />
             <div className="modal-header">
               <h3 id="rental-return-title">Enregistrer le retour</h3>
             </div>
@@ -557,14 +562,6 @@ export default function RentalsPage() {
               />
             </label>
             <div className="modal-actions">
-              <button
-                type="button"
-                className="secondary-button"
-                onClick={() => setReturnTarget(null)}
-                disabled={isReturning}
-              >
-                Fermer
-              </button>
               <button
                 type="button"
                 className="primary-button"

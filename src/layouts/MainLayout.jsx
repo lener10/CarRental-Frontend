@@ -21,6 +21,7 @@ import { NavLink } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext.jsx'
 import { useNotification } from '../components/common/Notification.jsx'
 import ConfirmModal from '../components/modals/ConfirmModal.jsx'
+import ModalCloseButton from '../components/modals/ModalCloseButton.jsx'
 import { getApiError } from '../services/api.js'
 import { changeOwnPassword, getProfileImageUrl, updateOwnProfile, uploadProfilePhoto } from '../services/authService.js'
 import { sanitizePhoneNumber } from '../utils/phoneNumber.js'
@@ -291,6 +292,7 @@ export default function MainLayout({ children }) {
         {profileOpen && (
           <div className="modal-backdrop" onClick={closeProfile}>
             <section className="modal-card modal-card-large profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-title" onClick={(event) => event.stopPropagation()}>
+              <ModalCloseButton onClick={closeProfile} disabled={isUploading || isSavingProfile || isChangingPassword} />
               <header className="profile-modal-header">
                 <p className="eyebrow">Mon compte</p>
                 <h2 id="profile-title">Mon profil</h2>
@@ -328,7 +330,6 @@ export default function MainLayout({ children }) {
                   </label>
                 </div>
                 <div className="modal-actions form-actions">
-                  <button type="button" className="secondary-button" onClick={closeProfile} disabled={isUploading || isSavingProfile || isChangingPassword}>Fermer</button>
                   <button type="submit" className="primary-button" disabled={isSavingProfile}>
                     {isSavingProfile ? 'Enregistrement…' : 'Enregistrer le profil'}
                   </button>
