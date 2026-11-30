@@ -24,7 +24,10 @@ const initialStats = {
   rentedVehicles: 0,
   totalRentals: 0,
   ongoingRentals: 0,
+  overdueRentals: 0,
   totalExpenses: 0,
+  expenses: 0,
+  estimatedProfit: 0,
   totalClients: 0,
   totalReservations: 0,
   occupancyRate: 0,
@@ -118,7 +121,9 @@ export default function Dashboard() {
         <StatCard title="Disponibles" value={stats.availableVehicles} detail="Prêts à être loués" accent="success" icon={<Activity size={18} />} />
         <StatCard title="Locations" value={stats.totalRentals} detail="Locations créées au total" accent="warning" icon={<CarFront size={18} />} />
         <StatCard title="Locations en cours" value={stats.ongoingRentals} detail="Locations actuellement actives" accent="info" icon={<CarFront size={18} />} />
-        <StatCard title="Dépenses" value={stats.totalExpenses} detail="Dépenses enregistrées au total" accent="warning" icon={<Activity size={18} />} />
+        <StatCard title="Locations en retard" value={stats.overdueRentals} detail="Retour prévu dépassé" accent="warning" icon={<Clock3 size={18} />} />
+        <StatCard title="Dépenses" value={formatCurrency(stats.expenses)} detail={`${stats.totalExpenses} dépense(s) enregistrée(s)`} accent="warning" icon={<Activity size={18} />} />
+        <StatCard title="Bénéfice estimé" value={<span style={{ color: Number(stats.estimatedProfit) < 0 ? 'var(--danger)' : undefined }}>{formatCurrency(stats.estimatedProfit)}</span>} detail="Chiffre d’affaires net − dépenses" accent="success" icon={<CircleDollarSign size={18} />} />
         <StatCard title="Clients" value={stats.totalClients} detail="Nombre de clients" accent="info" icon={<Users size={18} />} />
       </div>
 
