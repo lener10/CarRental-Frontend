@@ -164,7 +164,7 @@ export default function AppRoutes() {
       <Route
         path="/categories"
         element={
-          <ProtectedRoute allowedRoles={["ADMIN", "MANAGER", "EMPLOYEE"]}>
+          <ProtectedRoute allowedRoles={["ADMIN", "MANAGER"]}>
             <MainLayout>
               <CategoriesPage />
             </MainLayout>
@@ -204,7 +204,7 @@ export default function AppRoutes() {
       <Route
         path="/expenses"
         element={
-          <ProtectedRoute allowedRoles={["ADMIN", "MANAGER", "EMPLOYEE"]}>
+          <ProtectedRoute allowedRoles={["ADMIN", "MANAGER"]}>
             <MainLayout>
               <ExpensesPage />
             </MainLayout>
@@ -214,7 +214,7 @@ export default function AppRoutes() {
       <Route
         path="/suppliers"
         element={
-          <ProtectedRoute allowedRoles={["ADMIN", "MANAGER", "EMPLOYEE"]}>
+          <ProtectedRoute allowedRoles={["ADMIN", "MANAGER"]}>
             <MainLayout>
               <SuppliersPage />
             </MainLayout>

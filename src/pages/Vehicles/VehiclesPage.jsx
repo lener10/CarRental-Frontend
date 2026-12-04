@@ -80,12 +80,16 @@ export default function VehiclesPage() {
 
   useEffect(() => {
     let cancelled = false
+    if (!canManage) {
+      return () => { cancelled = true }
+    }
+
     getCategories()
       .then((items) => { if (!cancelled) setCategories(items) })
       .catch((err) => { if (!cancelled) setError(getApiError(err)) })
       .finally(() => { if (!cancelled) setCategoriesLoading(false) })
     return () => { cancelled = true }
-  }, [])
+  }, [canManage])
 
   const openCreate = () => {
     setEditingId(null)

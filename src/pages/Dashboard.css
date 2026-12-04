@@ -1,0 +1,23 @@
+.stats-grid > .stat-card {
+  cursor: pointer;
+  transition: transform 180ms ease;
+}
+
+.stats-grid > .stat-card:hover {
+  transform: translateY(-4px);
+}
+
+.dashboard-page .panel-card,
+.dashboard-page .dashboard-activity-item {
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stats-grid > .stat-card {
+    transition: none;
+  }
+
+  .stats-grid > .stat-card:hover {
+    transform: none;
+  }
+}

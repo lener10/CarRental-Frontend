@@ -120,8 +120,7 @@ export default function DataTable({
                           (action) => !action.visible || action.visible(row),
                         )
                         .map((action) => {
-                          const Icon =
-                            action.icon || actionIcons[action.label];
+                          const Icon = action.icon || actionIcons[action.label];
                           return (
                             <button
                               key={action.label}
@@ -164,8 +163,7 @@ export default function DataTable({
       {paginate && (
         <div className="users-pagination">
           <span>
-            {filteredRows.length} résultat(s) · Page {tablePage} sur{" "}
-            {tablePages}
+            Page {tablePage} sur {tablePages}
           </span>
           <div>
             <button
