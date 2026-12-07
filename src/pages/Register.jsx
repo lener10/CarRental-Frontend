@@ -11,6 +11,7 @@ export default function Register() {
   const [form, setForm] = useState({
     firstName: "",
     lastName: "",
+    username: "",
     email: "",
     password: "",
     confirmation: "",
@@ -55,6 +56,25 @@ export default function Register() {
         <h2>Créer le compte administrateur</h2>
       </div>
       <form className="login-form register-form" onSubmit={handleRegister}>
+        <label className="field-group">
+          <span>Nom d’utilisateur (pour vous connecter)</span>
+          <div className="field-with-icon">
+            <UserRound size={16} aria-hidden="true" />
+            <input
+              type="text"
+              name="username"
+              autoComplete="username"
+              minLength={3}
+              maxLength={50}
+              pattern="[A-Za-z0-9._-]{3,50}"
+              title="3 à 50 caractères : lettres, chiffres, point, tiret ou soulignement."
+              placeholder="ex. lener10"
+              value={form.username}
+              onChange={handleChange}
+              required
+            />
+          </div>
+        </label>
         <div className="register-name-fields">
           <label className="field-group">
             <span>Prénom</span>

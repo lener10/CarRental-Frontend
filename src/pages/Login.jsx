@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { LockKeyhole, Mail } from "lucide-react";
+import { LockKeyhole, UserRound } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useNotification } from "../components/common/Notification.jsx";
@@ -10,7 +10,7 @@ export default function Login() {
   const navigate = useNavigate();
   const { login, user, updateUser } = useAuth();
   const { notify } = useNotification();
-  const [form, setForm] = useState({ email: "", password: "" });
+  const [form, setForm] = useState({ identifier: "", password: "" });
   const [newPassword, setNewPassword] = useState("");
   const [confirmation, setConfirmation] = useState("");
   const [error, setError] = useState("");
@@ -147,15 +147,16 @@ export default function Login() {
         <>
           <form className="login-form" onSubmit={handleLogin}>
             <label className="field-group">
-              <span>Adresse e-mail</span>
+              <span>E-mail ou nom d’utilisateur</span>
               <div className="field-with-icon">
-                <Mail size={16} aria-hidden="true" />
+                <UserRound size={16} aria-hidden="true" />
                 <input
-                  type="email"
-                  name="email"
-                  value={form.email}
+                  type="text"
+                  name="identifier"
+                  autoComplete="username"
+                  value={form.identifier}
                   onChange={handleChange}
-                  placeholder="lener@gmail.com"
+                  placeholder="lener ou lener@gmail.com"
                   required
                 />
               </div>

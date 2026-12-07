@@ -17,6 +17,7 @@ import { sanitizePhoneNumber } from "../../utils/phoneNumber.js";
 const defaultForm = {
   firstName: "",
   lastName: "",
+  username: "",
   email: "",
   phone: "",
   role: "EMPLOYEE",
@@ -103,6 +104,7 @@ export default function UsersPage() {
     setFormValues({
       firstName: user.firstName || "",
       lastName: user.lastName || "",
+      username: user.username || "",
       email: user.email || "",
       phone: user.phone || "",
       role: user.role,
@@ -258,7 +260,7 @@ export default function UsersPage() {
               setSearch(event.target.value);
               setPage(1);
             }}
-            placeholder={"Nom, e-mail ou telephone"}
+            placeholder={"Nom, nom d’utilisateur, e-mail ou téléphone"}
           />
         </label>
         <label className="users-search">
@@ -297,6 +299,10 @@ export default function UsersPage() {
         detailColumns={[
           ...columns,
           {
+            key: "username",
+            label: "Nom d’utilisateur",
+          },
+          {
             key: "phone",
             label: "Telephone",
             render: (user) => user.phone || "—",
@@ -305,6 +311,7 @@ export default function UsersPage() {
         rows={users}
         rowKey="id"
         actions={actions}
+        showActions
         searchable={false}
         paginate={false}
       />
@@ -360,6 +367,14 @@ export default function UsersPage() {
                   label: "Nom",
                   required: true,
                   maxLength: 100,
+                },
+                {
+                  name: "username",
+                  label: "Nom d’utilisateur",
+                  required: true,
+                  minLength: 3,
+                  maxLength: 50,
+                  pattern: "[A-Za-z0-9._-]{3,50}",
                 },
                 {
                   name: "email",

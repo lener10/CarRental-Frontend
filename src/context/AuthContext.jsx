@@ -7,8 +7,24 @@ import {
   useState,
 } from "react";
 import * as authService from "../services/authService.js";
+import { TOKEN_KEY } from "../services/api.js";
 
 const AuthContext = createContext(null);
+
+function getTokenExpiration(token) {
+  try {
+    const encodedPayload = token.split(".")[1];
+    if (!encodedPayload) return null;
+    const base64Payload = encodedPayload
+      .replace(/-/g, "+")
+      .replace(/_/g, "/")
+      .padEnd(Math.ceil(encodedPayload.length / 4) * 4, "=");
+    const payload = JSON.parse(atob(base64Payload));
+    return typeof payload.exp === "number" ? payload.exp * 1000 : null;
+  } catch {
+    return null;
+  }
+}
 
 const normalizeUser = (response) => {
   const root = response?.data || response || {};
@@ -33,15 +49,15 @@ const normalizeUser = (response) => {
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(() =>
-    localStorage.getItem("carrental_access_token"),
+    localStorage.getItem(TOKEN_KEY),
   );
   const [loading, setLoading] = useState(true);
 
-  const logout = () => {
+  const logout = useCallback(() => {
     authService.logout();
     setToken(null);
     setUser(null);
-  };
+  }, []);
 
   const updateUser = useCallback((profile) => {
     setUser((current) => ({ ...(current || {}), ...normalizeUser(profile) }));
@@ -65,7 +81,29 @@ export function AuthProvider({ children }) {
     };
 
     restoreSession();
-  }, [token]);
+  }, [token, logout]);
+
+  useEffect(() => {
+    if (!token) return undefined;
+    const expiresAt = getTokenExpiration(token);
+    if (!expiresAt) return undefined;
+
+    let timeoutId;
+    const scheduleLogout = () => {
+      const remaining = expiresAt - Date.now();
+      if (remaining <= 0) {
+        logout();
+        return;
+      }
+      timeoutId = window.setTimeout(
+        scheduleLogout,
+        Math.min(remaining, 2147483647),
+      );
+    };
+    scheduleLogout();
+
+    return () => window.clearTimeout(timeoutId);
+  }, [token, logout]);
 
   const login = async (credentials) => {
     const payload = await authService.login(credentials);

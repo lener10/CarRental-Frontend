@@ -46,20 +46,11 @@ function formatDate(value) {
 function userName(user) {
   if (!user) return "Utilisateur supprimé";
   return (
+    user.username ||
     [user.firstName, user.lastName].filter(Boolean).join(" ") ||
     user.email ||
     "Utilisateur"
   );
-}
-
-function prettyJson(value) {
-  if (value === null || value === undefined)
-    return "Aucun détail supplémentaire.";
-  try {
-    return JSON.stringify(value, null, 2);
-  } catch {
-    return "Les détails ne peuvent pas être affichés.";
-  }
 }
 
 function actionClass(action) {
@@ -191,13 +182,6 @@ export default function ActivityLogsPage() {
       key: "ipAddress",
       label: "Adresse IP",
       render: (log) => log.ipAddress || "—",
-    },
-    {
-      key: "details",
-      label: "Détails",
-      render: (log) => (
-        <pre className="activity-details-json">{prettyJson(log.details)}</pre>
-      ),
     },
   ];
 

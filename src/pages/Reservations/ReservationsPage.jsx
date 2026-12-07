@@ -315,23 +315,21 @@ export default function ReservationsPage() {
             {statusLabels[reservation.status] || reservation.status}
           </span>
           {canManageStatus &&
-            ["PENDING", "CONFIRMED"].includes(reservation.status) && (
+            reservation.status === "PENDING" && (
               <div className="reservation-status-actions">
-                {reservation.status === "PENDING" && (
-                  <button
-                    type="button"
-                    className="table-action-btn primary"
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      setStatusTarget({
-                        ...reservation,
-                        nextStatus: "CONFIRMED",
-                      });
-                    }}
-                  >
-                    Confirmer
-                  </button>
-                )}
+                <button
+                  type="button"
+                  className="table-action-btn primary"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    setStatusTarget({
+                      ...reservation,
+                      nextStatus: "CONFIRMED",
+                    });
+                  }}
+                >
+                  Confirmer
+                </button>
                 <button
                   type="button"
                   className="table-action-btn danger"

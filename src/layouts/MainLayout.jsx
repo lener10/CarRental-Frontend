@@ -62,7 +62,7 @@ export default function MainLayout({ children }) {
   const [isSavingProfile, setIsSavingProfile] = useState(false)
   const [isChangingPassword, setIsChangingPassword] = useState(false)
   const [passwordValues, setPasswordValues] = useState({ currentPassword: '', newPassword: '', confirmation: '' })
-  const [profileValues, setProfileValues] = useState({ firstName: '', lastName: '', phone: '' })
+  const [profileValues, setProfileValues] = useState({ firstName: '', lastName: '', username: '', phone: '' })
   const userName = user?.username || user?.userName || user?.user_name || user?.name || user?.fullname ||
     [user?.first_name, user?.last_name].filter(Boolean).join(' ') ||
     [user?.firstName, user?.lastName].filter(Boolean).join(' ') || 'Utilisateur'
@@ -95,6 +95,7 @@ export default function MainLayout({ children }) {
     setProfileValues({
       firstName: user?.firstName || user?.first_name || '',
       lastName: user?.lastName || user?.last_name || '',
+      username: user?.username || '',
       phone: user?.phone || '',
     })
     setProfileOpen(true)
@@ -118,6 +119,7 @@ export default function MainLayout({ children }) {
       const updatedProfile = await updateOwnProfile({
         firstName: profileValues.firstName.trim(),
         lastName: profileValues.lastName.trim(),
+        username: profileValues.username.trim(),
         phone: profileValues.phone.trim(),
       })
       updateUser(updatedProfile)
@@ -319,6 +321,10 @@ export default function MainLayout({ children }) {
                   <label className="field-group form-field">
                     <span>Nom</span>
                     <input name="lastName" value={profileValues.lastName} onChange={handleProfileChange} maxLength={100} required />
+                  </label>
+                  <label className="field-group form-field">
+                    <span>Nom d’utilisateur</span>
+                    <input name="username" autoComplete="username" value={profileValues.username} onChange={handleProfileChange} minLength={3} maxLength={50} pattern="[A-Za-z0-9._-]{3,50}" required />
                   </label>
                   <label className="field-group form-field">
                     <span>Téléphone</span>
