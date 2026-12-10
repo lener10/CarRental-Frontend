@@ -275,7 +275,7 @@ export default function UsersPage() {
             <option value="">Tous les roles</option>
             <option value="ADMIN">Administrateur</option>
             <option value="MANAGER">Gestionnaire</option>
-            <option value="EMPLOYEE">Employe;</option>
+            <option value="EMPLOYEE">Employe</option>
           </select>
         </label>
         <label className="users-search">

@@ -53,12 +53,31 @@ function userName(user) {
   );
 }
 
-function actionClass(action) {
-  if (action === "DELETE" || action === "CANCEL" || action === "REFUND")
+function reservationStatus(log) {
+  if (String(log.entityType || "").toLowerCase() !== "reservation") return "";
+  return String(
+    log.details?.status ??
+      log.details?.statut ??
+      log.details?.newStatus ??
+      log.details?.toStatus ??
+      "",
+  ).toUpperCase();
+}
+
+function actionClass(log) {
+  const action = String(log.action || "").toUpperCase();
+  const status = reservationStatus(log);
+
+  if (action === "DELETE") return "activity-badge activity-badge-danger";
+  if (status === "CANCELLED" || action === "CANCEL")
+    return "activity-badge activity-badge-muted";
+  if (status === "CONFIRMED" || ["CONFIRM", "CONFIRMED"].includes(action))
+    return "activity-badge activity-badge-info";
+  if (action === "UPDATE" || action === "REFUND")
     return "activity-badge activity-badge-warning";
   if (action === "CREATE" || action === "PAYMENT")
     return "activity-badge activity-badge-success";
-  return "activity-badge";
+  return "activity-badge activity-badge-info";
 }
 
 function actionLabel(log) {
@@ -73,13 +92,8 @@ function actionLabel(log) {
   ].includes(actionKey);
 
   if (entityType === "reservation" && isStatusChange) {
-    const status =
-      log.details?.status ??
-      log.details?.statut ??
-      log.details?.newStatus ??
-      log.details?.toStatus;
     const statusLabel =
-      reservationStatusLabels[String(status || "").toUpperCase()];
+      reservationStatusLabels[reservationStatus(log)];
     return statusLabel ? `Statut : ${statusLabel}` : "Changement de statut";
   }
 
@@ -162,7 +176,7 @@ export default function ActivityLogsPage() {
       key: "action",
       label: "Action",
       render: (log) => (
-        <span className={actionClass(log.action)}>{actionLabel(log)}</span>
+        <span className={actionClass(log)}>{actionLabel(log)}</span>
       ),
     },
     {

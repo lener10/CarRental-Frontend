@@ -1,3 +1,7 @@
+.data-table tbody tr {
+  cursor: pointer;
+}
+
 .table-actions {
   flex-wrap: wrap;
   align-items: center;

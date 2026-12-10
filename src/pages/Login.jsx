@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LockKeyhole, UserRound } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
@@ -16,7 +16,26 @@ export default function Login() {
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [passwordChangeRequired, setPasswordChangeRequired] = useState(false);
+  const [retryUntil, setRetryUntil] = useState(null);
+  const [retrySeconds, setRetrySeconds] = useState(0);
   const mustChangePassword = passwordChangeRequired || Boolean(user?.mustChangePassword);
+
+  useEffect(() => {
+    if (!retryUntil) return undefined;
+
+    const updateCountdown = () => {
+      const remaining = Math.max(
+        0,
+        Math.ceil((retryUntil - Date.now()) / 1000),
+      );
+      setRetrySeconds(remaining);
+      if (remaining === 0) setRetryUntil(null);
+    };
+
+    updateCountdown();
+    const intervalId = window.setInterval(updateCountdown, 250);
+    return () => window.clearInterval(intervalId);
+  }, [retryUntil]);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -52,7 +71,22 @@ export default function Login() {
       );
       navigate("/dashboard", { replace: true });
     } catch (err) {
-      setError(getApiError(err));
+      const serverRetrySeconds = Number(
+        err?.response?.data?.retryAfterSeconds,
+      );
+      if (
+        err?.response?.status === 429 &&
+        Number.isFinite(serverRetrySeconds) &&
+        serverRetrySeconds > 0
+      ) {
+        setRetrySeconds(serverRetrySeconds);
+        setRetryUntil(Date.now() + serverRetrySeconds * 1000);
+        console.error(
+          err?.response?.data?.message ?? getApiError(err),
+        );
+      } else {
+        setError(getApiError(err));
+      }
     } finally {
       setSubmitting(false);
     }
@@ -177,8 +211,16 @@ export default function Login() {
               </div>
             </label>
             {error ? <p className="error-message" role="alert">{error}</p> : null}
-            <button type="submit" className="primary-button" disabled={submitting}>
-              {submitting ? "Connexion…" : "Se connecter"}
+            <button
+              type="submit"
+              className="primary-button"
+              disabled={submitting || retrySeconds > 0}
+            >
+              {submitting
+                ? "Connexion…"
+                : retrySeconds > 0
+                  ? `Réessayez dans ${retrySeconds}s`
+                  : "Se connecter"}
             </button>
           </form>
           <Link className="recovery-link recovery-back-link" to="/forgot-password">

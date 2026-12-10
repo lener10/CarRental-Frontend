@@ -87,6 +87,24 @@
   background: var(--warning-soft);
 }
 
+.activity-badge-info {
+  border-color: #2563eb24;
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.activity-badge-muted {
+  border-color: #64748b30;
+  color: var(--muted);
+  background: #64748b1f;
+}
+
+.activity-badge-danger {
+  border-color: #ef444430;
+  color: var(--danger);
+  background: #ef44441f;
+}
+
 .activity-loading {
   color: var(--muted);
   padding: 1rem 0;
