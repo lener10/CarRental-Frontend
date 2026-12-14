@@ -5,6 +5,7 @@ import StatCard from '../../components/common/StatCard.jsx'
 import DataTable from '../../components/tables/DataTable.jsx'
 import { getReports } from '../../services/reportService.js'
 import { getApiError } from '../../services/api.js'
+import { useAuth } from '../../context/AuthContext.jsx'
 import './ReportsPage.css'
 
 function localDate(date = new Date()) {
@@ -50,16 +51,9 @@ function escapeHtml(value) {
   })[character])
 }
 
-const columns = [
-  { key: 'month', label: 'Mois', render: (row) => monthLabel(row.month) },
-  { key: 'grossReceived', label: 'Encaissements', render: (row) => currency(row.grossReceived) },
-  { key: 'refunds', label: 'Remboursements', render: (row) => currency(row.refunds) },
-  { key: 'netRevenue', label: 'Revenus nets', render: (row) => currency(row.netRevenue) },
-  { key: 'expenses', label: 'Dépenses', render: (row) => currency(row.expenses) },
-  { key: 'netResult', label: 'Résultat net', render: (row) => currency(row.netResult) },
-]
-
 export default function ReportsPage() {
+  const { user } = useAuth()
+  const isEmployee = user?.role === 'EMPLOYEE'
   const [filters, setFilters] = useState(initialPeriod)
   const [appliedFilters, setAppliedFilters] = useState(initialPeriod)
   const [report, setReport] = useState(null)
@@ -97,6 +91,19 @@ export default function ReportsPage() {
     setAppliedFilters({ ...filters })
   }
 
+  const monthlyColumns = [
+    { key: 'month', label: 'Mois', render: (row) => monthLabel(row.month) },
+    { key: 'grossReceived', label: 'Encaissements', render: (row) => currency(row.grossReceived) },
+    { key: 'refunds', label: 'Remboursements', render: (row) => currency(row.refunds) },
+    ...(!isEmployee
+      ? [
+          { key: 'netRevenue', label: 'Revenus nets', render: (row) => currency(row.netRevenue) },
+          { key: 'expenses', label: 'Dépenses', render: (row) => currency(row.expenses) },
+          { key: 'netResult', label: 'Résultat net', render: (row) => currency(row.netResult) },
+        ]
+      : []),
+  ]
+
   const exportExcel = () => {
     if (!report) return
     const monthlyRows = [...(report.monthly || [])].sort((a, b) =>
@@ -108,33 +115,48 @@ export default function ReportsPage() {
         'Mois / période',
         'Encaissements bruts',
         'Remboursements',
-        'Revenus nets',
-        'Dépenses',
-        'Résultat net',
         'Locations créées',
         'Locations terminées',
         'Locations annulées',
+        ...(!isEmployee ? ['Revenus nets', 'Dépenses', 'Résultat net'] : []),
+        'Réservations totales',
+        'Réservations en attente',
+        'Réservations confirmées',
+        'Réservations annulées',
+        'Réservations terminées',
       ],
       [
         'Synthèse',
         `${report.period.from} au ${report.period.to}`,
         csvAmount(report.financial?.grossReceived),
         csvAmount(report.financial?.refunds),
-        csvAmount(report.financial?.netRevenue),
-        csvAmount(report.financial?.expenses),
-        csvAmount(report.financial?.netResult),
         Number(report.rentals?.created || 0),
         Number(report.rentals?.completed || 0),
         Number(report.rentals?.cancelled || 0),
+        ...(!isEmployee
+          ? [
+              csvAmount(report.financial?.netRevenue),
+              csvAmount(report.financial?.expenses),
+              csvAmount(report.financial?.netResult),
+            ]
+          : []),
+        Number(report.reservations?.total || 0),
+        Number(report.reservations?.pending || 0),
+        Number(report.reservations?.confirmed || 0),
+        Number(report.reservations?.cancelled || 0),
+        Number(report.reservations?.completed || 0),
       ],
       ...monthlyRows.map((row) => [
         'Mensuel',
         monthLabel(row.month),
         csvAmount(row.grossReceived),
         csvAmount(row.refunds),
-        csvAmount(row.netRevenue),
-        csvAmount(row.expenses),
-        csvAmount(row.netResult),
+        '',
+        '',
+        '',
+        ...(!isEmployee ? ['', '', ''] : []),
+        '',
+        '',
         '',
         '',
         '',
@@ -164,9 +186,11 @@ export default function ReportsPage() {
         <td>${escapeHtml(monthLabel(row.month))}</td>
         <td>${escapeHtml(currency(row.grossReceived))}</td>
         <td>${escapeHtml(currency(row.refunds))}</td>
-        <td>${escapeHtml(currency(row.netRevenue))}</td>
-        <td>${escapeHtml(currency(row.expenses))}</td>
-        <td>${escapeHtml(currency(row.netResult))}</td>
+        ${!isEmployee ? `
+          <td>${escapeHtml(currency(row.netRevenue))}</td>
+          <td>${escapeHtml(currency(row.expenses))}</td>
+          <td>${escapeHtml(currency(row.netResult))}</td>
+        ` : ''}
       </tr>
     `).join('')
 
@@ -198,9 +222,11 @@ export default function ReportsPage() {
           <div class="summary">
             <div class="card"><span class="label">Encaissements bruts</span><strong class="value">${escapeHtml(currency(report.financial?.grossReceived))}</strong></div>
             <div class="card"><span class="label">Remboursements</span><strong class="value">${escapeHtml(currency(report.financial?.refunds))}</strong></div>
-            <div class="card"><span class="label">Revenus nets</span><strong class="value">${escapeHtml(currency(report.financial?.netRevenue))}</strong></div>
-            <div class="card"><span class="label">Dépenses</span><strong class="value">${escapeHtml(currency(report.financial?.expenses))}</strong></div>
-            <div class="card"><span class="label">Résultat net</span><strong class="value">${escapeHtml(currency(report.financial?.netResult))}</strong></div>
+            ${!isEmployee ? `
+              <div class="card"><span class="label">Revenus nets</span><strong class="value">${escapeHtml(currency(report.financial?.netRevenue))}</strong></div>
+              <div class="card"><span class="label">Dépenses</span><strong class="value">${escapeHtml(currency(report.financial?.expenses))}</strong></div>
+              <div class="card"><span class="label">Résultat net</span><strong class="value">${escapeHtml(currency(report.financial?.netResult))}</strong></div>
+            ` : ''}
           </div>
           <h2>Suivi des locations</h2>
           <div class="summary">
@@ -208,10 +234,18 @@ export default function ReportsPage() {
             <div class="card"><span class="label">Terminées</span><strong class="value">${escapeHtml(report.rentals?.completed ?? 0)}</strong></div>
             <div class="card"><span class="label">Annulées</span><strong class="value">${escapeHtml(report.rentals?.cancelled ?? 0)}</strong></div>
           </div>
+          <h2>Réservations créées sur la période</h2>
+          <div class="summary">
+            <div class="card"><span class="label">Total</span><strong class="value">${escapeHtml(report.reservations?.total ?? 0)}</strong></div>
+            <div class="card"><span class="label">En attente</span><strong class="value">${escapeHtml(report.reservations?.pending ?? 0)}</strong></div>
+            <div class="card"><span class="label">Confirmées</span><strong class="value">${escapeHtml(report.reservations?.confirmed ?? 0)}</strong></div>
+            <div class="card"><span class="label">Annulées</span><strong class="value">${escapeHtml(report.reservations?.cancelled ?? 0)}</strong></div>
+            <div class="card"><span class="label">Terminées</span><strong class="value">${escapeHtml(report.reservations?.completed ?? 0)}</strong></div>
+          </div>
           <h2>Résumé mensuel</h2>
           ${monthlyRows
-            ? `<table><thead><tr><th>Mois</th><th>Encaissements</th><th>Remboursements</th><th>Revenus nets</th><th>Dépenses</th><th>Résultat net</th></tr></thead><tbody>${monthlyRows}</tbody></table>`
-            : '<p class="muted">Aucune transaction ni dépense sur cette période.</p>'}
+            ? `<table><thead><tr><th>Mois</th><th>Encaissements</th><th>Remboursements</th>${!isEmployee ? '<th>Revenus nets</th><th>Dépenses</th><th>Résultat net</th>' : ''}</tr></thead><tbody>${monthlyRows}</tbody></table>`
+            : '<p class="muted">Aucune transaction sur cette période.</p>'}
         </body>
       </html>`)
     printWindow.document.close()
@@ -221,12 +255,13 @@ export default function ReportsPage() {
 
   const financial = report?.financial || {}
   const rentals = report?.rentals || {}
+  const reservations = report?.reservations || {}
 
   return (
     <div className="page-stack">
       <PageHeader
         title="Rapports"
-        subtitle="Consultez les résultats financiers et les locations sur une période."
+        subtitle="Consultez les encaissements, locations et réservations sur une période."
         action={
           <div className="reports-export-actions">
             <button type="button" className="secondary-button" onClick={exportExcel} disabled={!report || loading}>
@@ -258,9 +293,13 @@ export default function ReportsPage() {
       {!loading && report ? (
         <>
           <div className="stats-grid">
-            <StatCard title="Revenus nets" value={currency(financial.netRevenue)} detail={`Encaissements moins remboursements · ${report.period.from} au ${report.period.to}`} accent="primary" icon={<CircleDollarSign size={18} />} />
-            <StatCard title="Dépenses" value={currency(financial.expenses)} detail="Dépenses enregistrées sur la période" accent="warning" icon={<TrendingDown size={18} />} />
-            <StatCard title="Résultat net" value={currency(financial.netResult)} detail="Revenus nets moins dépenses" accent="success" icon={<TrendingUp size={18} />} />
+            {!isEmployee ? (
+              <>
+                <StatCard title="Revenus nets" value={currency(financial.netRevenue)} detail={`Encaissements moins remboursements · ${report.period.from} au ${report.period.to}`} accent="primary" icon={<CircleDollarSign size={18} />} />
+                <StatCard title="Dépenses" value={currency(financial.expenses)} detail="Dépenses enregistrées sur la période" accent="warning" icon={<TrendingDown size={18} />} />
+                <StatCard title="Résultat net" value={currency(financial.netResult)} detail="Revenus nets moins dépenses" accent="success" icon={<TrendingUp size={18} />} />
+              </>
+            ) : null}
             <StatCard title="Locations créées" value={rentals.created ?? 0} detail="Créées pendant la période" accent="info" icon={<CarFront size={18} />} />
           </div>
 
@@ -279,12 +318,28 @@ export default function ReportsPage() {
             </div>
           </div>
 
+          <div className="panel-card">
+            <div className="panel-header">
+              <div>
+                <p className="eyebrow">Réservations créées sur la période</p>
+                <h3>Réservations par statut</h3>
+              </div>
+            </div>
+            <div className="kpi-list">
+              <div className="kpi-item"><span>Total</span><strong>{reservations.total ?? 0}</strong></div>
+              <div className="kpi-item"><span>En attente</span><strong>{reservations.pending ?? 0}</strong></div>
+              <div className="kpi-item"><span>Confirmées</span><strong>{reservations.confirmed ?? 0}</strong></div>
+              <div className="kpi-item"><span>Annulées</span><strong>{reservations.cancelled ?? 0}</strong></div>
+              <div className="kpi-item"><span>Terminées</span><strong>{reservations.completed ?? 0}</strong></div>
+            </div>
+          </div>
+
           <section className="page-stack">
             <h2>Résumé mensuel</h2>
             {report.monthly?.length ? (
-              <DataTable columns={columns} rows={report.monthly} rowKey="month" searchable={false} pageSize={5} />
+              <DataTable columns={monthlyColumns} rows={report.monthly} rowKey="month" searchable={false} pageSize={5} />
             ) : (
-              <p className="dashboard-empty-state">Aucune transaction ni dépense sur cette période.</p>
+              <p className="dashboard-empty-state">Aucune transaction sur cette période.</p>
             )}
           </section>
         </>
